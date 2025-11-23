@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Menu=() =>{
  return (
@@ -6,21 +7,21 @@ const Menu=() =>{
      <ul className="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
             
-            <a className="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <Link className="sidebar-brand d-flex align-items-center justify-content-center" to="index.html">
                 <div className="sidebar-brand-icon rotate-n-15">
                     <i className="fas fa-laugh-wink"></i>
                 </div>
                 <div className="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
-            </a>
+            </Link>
 
             
             <hr className="sidebar-divider my-0"/>
 
             
             <li className="nav-item active">
-                <a className="nav-link" href="index.html">
+                <Link className="nav-link" to="/">
                     <i className="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
+                    <span>Dashboard</span></Link>
             </li>
 
             
@@ -33,84 +34,99 @@ const Menu=() =>{
 
             
             <li className="nav-item">
-                <a className="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
+                <Link className="nav-link collapsed" to="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
                     <i className="fas fa-fw fa-cog"></i>
-                    <span>Components</span>
-                </a>
+                    <span>Products</span>
+                </Link>
                 <div id="collapseTwo" className="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div className="bg-white py-2 collapse-inner rounded">
-                        <h6 className="collapse-header">Custom Components:</h6>
-                        <a className="collapse-item" href="buttons.html">Buttons</a>
-                        <a className="collapse-item" href="cards.html">Cards</a>
+                        <Link className="collapse-item" to="products">View Products</Link>
                     </div>
                 </div>
             </li>
-
-            
             <li className="nav-item">
-                <a className="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i className="fas fa-fw fa-wrench"></i>
-                    <span>Utilities</span>
-                </a>
-                <div id="collapseUtilities" className="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
+                <Link className="nav-link collapsed" to="#" data-toggle="collapse" data-target="#ordersCollapse"
+                    aria-expanded="true" aria-controls="ordersCollapse">
+                    <i className="fas fa-fw fa-cog"></i>
+                    <span>Orders</span>
+                </Link>
+                <div id="ordersCollapse" className="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div className="bg-white py-2 collapse-inner rounded">
-                        <h6 className="collapse-header">Custom Utilities:</h6>
-                        <a className="collapse-item" href="utilities-color.html">Colors</a>
-                        <a className="collapse-item" href="utilities-border.html">Borders</a>
-                        <a className="collapse-item" href="utilities-animation.html">Animations</a>
-                        <a className="collapse-item" href="utilities-other.html">Other</a>
+                        <Link className="collapse-item" to="/orders">View Orders</Link>
+                    </div>
+                </div>
+            </li>
+            <li className="nav-item">
+                <Link className="nav-link collapsed" to="#" data-toggle="collapse" data-target="#customerCollapse"
+                    aria-expanded="true" aria-controls="customerCollapse">
+                    <i className="fas fa-fw fa-cog"></i>
+                    <span>Customers</span>
+                </Link>
+                <div id="customerCollapse" className="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div className="bg-white py-2 collapse-inner rounded">
+                        <Link className="collapse-item" to="/customers">View Customers</Link>
+                    </div>
+                </div>
+            </li>
+            <li className="nav-item">
+                <Link className="nav-link collapsed" to="#" data-toggle="collapse" data-target="#supplierCollapse"
+                    aria-expanded="true" aria-controls="supplierCollapse">
+                    <i className="fas fa-fw fa-cog"></i>
+                    <span>Suppliers</span>
+                </Link>
+                <div id="supplierCollapse" className="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+                    <div className="bg-white py-2 collapse-inner rounded">
+                        <Link className="collapse-item" to="/customers">View Suppliers</Link>
                     </div>
                 </div>
             </li>
 
             
-            <hr className="sidebar-divider" />
+            {/* <hr className="sidebar-divider" /> */}
 
             
-            <div className="sidebar-heading">
+            {/* <div className="sidebar-heading">
                 Addons
             </div>
 
             
             <li className="nav-item">
-                <a className="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
+                <Link className="nav-link collapsed" to="#" data-toggle="collapse" data-target="#collapsePages"
                     aria-expanded="true" aria-controls="collapsePages">
                     <i className="fas fa-fw fa-folder"></i>
                     <span>Pages</span>
-                </a>
+                </Link>
                 <div id="collapsePages" className="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
                     <div className="bg-white py-2 collapse-inner rounded">
                         <h6 className="collapse-header">Login Screens:</h6>
-                        <a className="collapse-item" href="login.html">Login</a>
-                        <a className="collapse-item" href="register.html">Register</a>
-                        <a className="collapse-item" href="forgot-password.html">Forgot Password</a>
+                        <Link className="collapse-item" to="login.html">Login</Link>
+                        <Link className="collapse-item" to="register.html">Register</Link>
+                        <Link className="collapse-item" to="forgot-password.html">Forgot Password</Link>
                         <div className="collapse-divider"></div>
                         <h6 className="collapse-header">Other Pages:</h6>
-                        <a className="collapse-item" href="404.html">404 Page</a>
-                        <a className="collapse-item" href="blank.html">Blank Page</a>
+                        <Link className="collapse-item" to="404.html">404 Page</Link>
+                        <Link className="collapse-item" to="blank.html">Blank Page</Link>
                     </div>
                 </div>
             </li>
 
             
             <li className="nav-item">
-                <a className="nav-link" href="charts.html">
+                <Link className="nav-link" to="charts.html">
                     <i className="fas fa-fw fa-chart-area"></i>
-                    <span>Charts</span></a>
+                    <span>Charts</span></Link>
             </li>
 
             
             <li className="nav-item">
-                <a className="nav-link" href="tables.html">
+                <Link className="nav-link" to="tables.html">
                     <i className="fas fa-fw fa-table"></i>
-                    <span>Tables</span></a>
-            </li>
+                    <span>Tables</span></Link>
+            </li> */}
 
             
-            <hr className="sidebar-divider d-none d-md-block" />
+            {/* <hr className="sidebar-divider d-none d-md-block" />
 
             
             <div className="text-center d-none d-md-inline">
@@ -121,8 +137,8 @@ const Menu=() =>{
             <div className="sidebar-card d-none d-lg-flex">
                 <img className="sidebar-card-illustration mb-2" src="img/undraw_rocket.svg" alt="..." />
                 <p className="text-center mb-2"><strong>SB Admin Pro</strong> is packed with premium features, components, and more!</p>
-                <a className="btn btn-success btn-sm" href="https://startbootstrap.com/theme/sb-admin-pro">Upgrade to Pro!</a>
-            </div>
+                <Link className="btn btn-success btn-sm" to="https://startbootstrap.com/theme/sb-admin-pro">Upgrade to Pro!</Link>
+            </div> */}
 
         </ul>
     </>

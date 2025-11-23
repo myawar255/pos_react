@@ -1,9 +1,10 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Supplier=()=>{
     return (
          <> 
-          <a className="btn btn-primary float-right" href="https://datatables.net">Add Supplier</a>
+          <Link className="btn btn-primary float-right" to="https://datatables.net">Add Supplier</Link>
          <h1 className="h3 mb-2 text-gray-800">Supplier</h1>
 
                     
